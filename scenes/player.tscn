@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cie2vb6p5mq4e"]
 
 [ext_resource type="Script" uid="uid://calqqqkv0jvxq" path="res://player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://btwtnfn5fbldd" path="res://bired.png" id="2_g2els"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_3vyb7"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+radius = 40.0
 
 [node name="Node2D" type="Node2D" unique_id=755103744]
 
@@ -11,9 +13,12 @@ motion_mode = 1
 script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=78745557]
-texture = SubResource("ImageTexture_3vyb7")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=795197183]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1412466773]
 offset = Vector2(300, 0)
