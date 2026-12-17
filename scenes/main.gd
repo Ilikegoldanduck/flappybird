@@ -17,7 +17,7 @@ var score = 0
 var game_over = false
 var can_restart = false
 
-@onready var player = $player
+@onready var player = $Node2D/Player
 @onready var borders = $Borders
 @onready var score_label = $UI/ScoreLabel
 @onready var message_label = $UI/MessageLabel
@@ -45,7 +45,7 @@ func spawn_icicles(x: float) -> void:
 	icicle_list.append(icicles)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player.started and not game_over:
 		message_label.hide()
 	borders.position.x = player.position.x

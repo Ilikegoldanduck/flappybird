@@ -8,7 +8,7 @@ const FLAP_STRENGTH = -500.0
 
 var started = false
 
-var alive = true	
+var alive = true
 
 func die() -> void:
 	alive = false
