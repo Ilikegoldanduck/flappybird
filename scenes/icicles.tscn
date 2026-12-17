@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://botr0c5l3fxbq"]
 
+[ext_resource type="Script" uid="uid://beskqkdilpn07" path="res://scenes/icicles.gd" id="1_kdpey"]
 [ext_resource type="Texture2D" uid="uid://dohix0knwu6h5" path="res://icicle.png" id="1_nj241"]
 [ext_resource type="Texture2D" uid="uid://btxqy6g8klg85" path="res://chimney.png" id="2_kdpey"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhhpc"]
+size = Vector2(32, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pmox"]
+size = Vector2(40, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3q5h"]
+size = Vector2(10, 200)
+
 [node name="Icicles" type="Node2D" unique_id=181868780]
+script = ExtResource("1_kdpey")
 
 [node name="Topcicle" type="StaticBody2D" parent="." unique_id=1246309110]
 position = Vector2(0, -310)
@@ -15,6 +26,7 @@ texture = ExtResource("1_nj241")
 offset = Vector2(-67, -121.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Topcicle" unique_id=1045896964]
+shape = SubResource("RectangleShape2D_dhhpc")
 
 [node name="Botcicle" type="StaticBody2D" parent="." unique_id=682472765]
 position = Vector2(0, 310)
@@ -24,3 +36,11 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_kdpey")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Botcicle" unique_id=71259544]
+shape = SubResource("RectangleShape2D_6pmox")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=370977804]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=796714367]
+shape = SubResource("RectangleShape2D_w3q5h")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
