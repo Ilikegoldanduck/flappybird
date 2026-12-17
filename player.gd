@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	if not started:
 		return
 		
-	velocity.x = (SPEED * log(timeSpent) / log(5))
+	velocity.x = (SPEED * log(timeSpent) / log(8))
 	velocity.y += GRAVITY * delta
 	
 	move_and_slide()
@@ -36,4 +36,3 @@ func _physics_process(delta: float) -> void:
 	
 	if get_slide_collision_count() > 0:
 		die()
-		
