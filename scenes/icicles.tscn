@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://botr0c5l3fxbq"]
+
+[ext_resource type="Texture2D" uid="uid://dohix0knwu6h5" path="res://icicle.png" id="1_nj241"]
+[ext_resource type="Texture2D" uid="uid://btxqy6g8klg85" path="res://chimney.png" id="2_kdpey"]
+
+[node name="Icicles" type="Node2D" unique_id=181868780]
+
+[node name="Topcicle" type="StaticBody2D" parent="." unique_id=1246309110]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Topcicle" unique_id=1404529684]
+position = Vector2(134, 243)
+scale = Vector2(2, 2)
+texture = ExtResource("1_nj241")
+offset = Vector2(-67, -121.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Topcicle" unique_id=1045896964]
+
+[node name="Botcicle" type="StaticBody2D" parent="." unique_id=682472765]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Botcicle" unique_id=191005546]
+scale = Vector2(2, 2)
+texture = ExtResource("2_kdpey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Botcicle" unique_id=71259544]
