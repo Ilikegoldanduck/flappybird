@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal died
 
 const SPEED = 250.0
 const GRAVITY = 1500.0
